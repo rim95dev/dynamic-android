@@ -89,7 +89,21 @@ Without adb, you can turn off pop-ups app by app in the phone's settings instead
 
 Once the pop-ups are off, notifications from apps you hide in the island settings only appear in the notification shade.
 
-### 4. Line up the island with the camera
+### 4. Let the island read verification codes
+
+Since Android 15, the system marks notifications that carry a login or verification code as sensitive and hides their text from apps like this one. The island then shows **Sensitive notification content hidden** instead of the message, and cannot show or copy the code.
+
+To let the island read them, run this once over adb:
+
+```sh
+adb shell appops set io.github.rim95dev.island RECEIVE_SENSITIVE_NOTIFICATIONS allow
+```
+
+If the text is still hidden, turn the app's notification access off and on again. The app has no internet permission, so the codes it reads never leave the phone.
+
+To hide them from the app again, run the same command with `ignore` instead of `allow`. Uninstalling the app also resets it.
+
+### 5. Line up the island with the camera
 
 Open **Camera position → Adjust**. The screen turns white and shows dashed lines that cross at the island's center, with a ring for the island's circle. Change **Horizontal**, **Vertical** and **Circle size** until the lines cross at the center of the camera and the ring sits right around it.
 
@@ -111,7 +125,7 @@ Do this once per screen. On a foldable, do it once on the cover screen and once 
   - **Copy automatically**: the code is copied to the clipboard as soon as the island shows it. On by default.
   - Codes are looked for only in notifications with a code word such as 인증번호, OTP or verification code, so numbers in ordinary messages are left alone. Phone numbers, dates, times, amounts and masked card numbers are never taken as codes. If a code is missed, add a word from that message under **Extra code words**.
   - Codes are not shown or copied on the lock screen.
-  - Android hides the text of some code notifications from apps like this one, and the island cannot find those codes.
+  - Since Android 15, the system hides the text of code notifications from apps like this one, so the island cannot find those codes until you let it read them. See [Setup step 4](#4-let-the-island-read-verification-codes).
 - **Keyword filters**: pick an app and list keywords for it.
   - **Hide when it contains**: the app's notifications with any of the keywords stay out of the island.
   - **Show only when it contains**: only the app's notifications with one of the keywords appear in the island.
